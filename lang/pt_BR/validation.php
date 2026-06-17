@@ -1,0 +1,46 @@
+<?php
+
+return [
+    'accepted' => 'O campo :attribute deve ser aceito.',
+    'confirmed' => 'A confirmacao do campo :attribute nao confere.',
+    'date' => 'O campo :attribute deve ser uma data valida.',
+    'email' => 'O campo :attribute deve ser um e-mail valido.',
+    'exists' => 'O campo :attribute selecionado e invalido.',
+    'in' => 'O campo :attribute selecionado e invalido.',
+    'image' => 'O campo :attribute deve ser uma imagem.',
+    'integer' => 'O campo :attribute deve ser um numero inteiro.',
+    'max' => [
+        'file' => 'O campo :attribute nao pode ter mais que :max kilobytes.',
+        'numeric' => 'O campo :attribute nao pode ser maior que :max.',
+        'string' => 'O campo :attribute nao pode ter mais que :max caracteres.',
+    ],
+    'min' => [
+        'numeric' => 'O campo :attribute deve ser no minimo :min.',
+        'string' => 'O campo :attribute deve ter pelo menos :min caracteres.',
+    ],
+    'required' => 'O campo :attribute e obrigatorio.',
+    'required_if' => 'O campo :attribute e obrigatorio quando :other for :value.',
+    'string' => 'O campo :attribute deve ser um texto.',
+    'unique' => 'Este :attribute ja esta cadastrado.',
+
+    'attributes' => [
+        'name' => 'nome',
+        'email' => 'e-mail',
+        'tipo' => 'tipo de cadastro',
+        'cpf' => 'CPF',
+        'cnpj' => 'CNPJ',
+        'telefone' => 'telefone',
+        'cidade' => 'cidade',
+        'descricao' => 'descricao',
+        'password' => 'senha',
+        'categoria_id' => 'categoria',
+        'titulo' => 'titulo',
+        'quantidade_necessaria' => 'quantidade necessaria',
+        'prazo' => 'prazo',
+        'endereco_entrega' => 'local de entrega',
+        'status' => 'status',
+        'quantidade' => 'quantidade',
+        'mensagem' => 'mensagem',
+        'foto_recebimento' => 'foto de recebimento',
+    ],
+];
