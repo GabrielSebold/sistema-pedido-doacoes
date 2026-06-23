@@ -15,8 +15,10 @@
     </div>
 
     <div class="stats">
-        <div class="stat"><strong>{{ $totalPendentes }}</strong><span>Demandas pendentes</span></div>
-        <div class="stat"><strong>{{ $totalAtendidas }}</strong><span>Demandas atendidas</span></div>
+        <div class="stat"><strong>{{ $totalDemandasAbertas }}</strong><span>Demandas abertas</span></div>
+        <div class="stat"><strong>{{ $totalDemandasAtendidas }}</strong><span>Demandas atendidas</span></div>
+        <div class="stat"><strong>{{ $totalDoacoesPendentes }}</strong><span>Doacoes pendentes</span></div>
+        <div class="stat"><strong>{{ $totalDoacoesRecebidas }}</strong><span>Doacoes recebidas</span></div>
         <div class="stat"><strong>{{ $totalRecebido }}</strong><span>Itens recebidos</span></div>
     </div>
 

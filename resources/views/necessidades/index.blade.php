@@ -8,11 +8,14 @@
             <h1>Demandas de doacao</h1>
             <p class="muted">Filtre por categoria ou acompanhe o status das solicitacoes.</p>
         </div>
-        @auth
-            @if(auth()->user()->ehOng())
-                <a class="btn" href="{{ route('necessidades.create') }}">Nova demanda</a>
-            @endif
-        @endauth
+        <div class="actions">
+            <button class="btn secondary" type="button" onclick="history.back()">Voltar</button>
+            @auth
+                @if(auth()->user()->ehOng())
+                    <a class="btn" href="{{ route('necessidades.create') }}">Nova demanda</a>
+                @endif
+            @endauth
+        </div>
     </div>
 
     <form class="filters" method="GET" action="{{ route('necessidades.index') }}">
@@ -29,11 +32,14 @@
             <label for="status">Status</label>
             <select id="status" name="status">
                 <option value="">Todos</option>
-                <option value="pendente" @selected(request('status') === 'pendente')>Pendentes</option>
+                <option value="pendente" @selected(request('status') === 'pendente')>Abertas</option>
                 <option value="atendida" @selected(request('status') === 'atendida')>Atendidas</option>
             </select>
         </div>
-        <button class="btn" type="submit">Filtrar</button>
+        <div class="filter-actions">
+            <button class="btn" type="submit">Filtrar</button>
+            <a class="btn secondary" href="{{ route('necessidades.index') }}">Limpar</a>
+        </div>
     </form>
 
     @include('necessidades.partials.cards', ['necessidades' => $necessidades])

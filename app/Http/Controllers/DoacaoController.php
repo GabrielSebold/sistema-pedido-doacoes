@@ -19,7 +19,7 @@ class DoacaoController extends Controller
             403,
             'Voce esta bloqueado para registrar novas doacoes nesta ONG.'
         );
-        abort_if($necessidade->status === 'atendida', 422, 'Essa demanda ja foi atendida.');
+        abort_if($necessidade->estaAtendida(), 422, 'Essa demanda ja foi atendida.');
 
         $dados = $request->validate([
             'quantidade' => ['required', 'integer', 'min:1', 'max:'.max(1, $necessidade->quantidadeRestante())],

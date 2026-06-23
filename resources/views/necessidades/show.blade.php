@@ -11,6 +11,7 @@
                 <p class="muted">{{ $necessidade->ong->name }}{{ $necessidade->ong->cidade ? ' - ' . $necessidade->ong->cidade : '' }}</p>
             </div>
             <div class="actions">
+                <button class="btn secondary" type="button" onclick="history.back()">Voltar</button>
                 @auth
                     @if(auth()->user()->ehOng() && auth()->id() === $necessidade->usuario_id)
                         <a class="btn secondary" href="{{ route('necessidades.edit', $necessidade) }}">Editar</a>
@@ -39,7 +40,7 @@
             <div class="alert error" style="margin-top: 18px">
                 Voce esta bloqueado para registrar novas doacoes nesta ONG.
             </div>
-        @elseif(auth()->user()->ehDoador() && $necessidade->status === 'pendente')
+        @elseif(auth()->user()->ehDoador() && ! $necessidade->estaAtendida())
             <section class="form-box" style="margin-top: 18px">
                 <h2>Quero ajudar</h2>
                 <form method="POST" action="{{ route('doacoes.store', $necessidade) }}">

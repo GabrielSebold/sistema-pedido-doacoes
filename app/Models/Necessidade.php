@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Builder;
 
 class Necessidade extends Model
 {
@@ -56,9 +57,29 @@ class Necessidade extends Model
         return min(100, (int) round(($this->quantidade_recebida / $this->quantidade_necessaria) * 100));
     }
 
+    public function estaAtendida(): bool
+    {
+        return $this->quantidade_recebida >= $this->quantidade_necessaria;
+    }
+
+    public function statusCalculado(): string
+    {
+        return $this->estaAtendida() ? 'atendida' : 'pendente';
+    }
+
     public function atualizarStatus(): void
     {
-        $this->status = $this->quantidade_recebida >= $this->quantidade_necessaria ? 'atendida' : 'pendente';
+        $this->status = $this->statusCalculado();
         $this->save();
+    }
+
+    public function scopePendentes(Builder $query): Builder
+    {
+        return $query->whereColumn('quantidade_recebida', '<', 'quantidade_necessaria');
+    }
+
+    public function scopeAtendidas(Builder $query): Builder
+    {
+        return $query->whereColumn('quantidade_recebida', '>=', 'quantidade_necessaria');
     }
 }

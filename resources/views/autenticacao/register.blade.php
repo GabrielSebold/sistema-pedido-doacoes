@@ -61,6 +61,7 @@
                 <div class="actions">
                     <button class="btn" type="submit">Cadastrar</button>
                     <a class="btn secondary" href="{{ route('login') }}">Ja tenho conta</a>
+                    <a class="btn secondary" href="{{ route('home') }}">Voltar</a>
                 </div>
             </form>
         </section>

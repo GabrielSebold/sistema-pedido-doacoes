@@ -6,7 +6,6 @@ use App\Models\Categoria;
 use App\Models\Necessidade;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Validation\Rule;
 
 class NecessidadeController extends Controller
 {
@@ -19,7 +18,8 @@ class NecessidadeController extends Controller
         $necessidades = Necessidade::query()
             ->with(['ong', 'categoria'])
             ->when(request('categoria'), fn ($query, $categoria) => $query->where('categoria_id', $categoria))
-            ->when(request('status'), fn ($query, $status) => $query->where('status', $status))
+            ->when(request('status') === 'pendente', fn ($query) => $query->pendentes())
+            ->when(request('status') === 'atendida', fn ($query) => $query->atendidas())
             ->latest()
             ->paginate(9)
             ->withQueryString();
@@ -103,7 +103,6 @@ class NecessidadeController extends Controller
             'quantidade_necessaria' => ['required', 'integer', 'min:1', 'max:100000'],
             'prazo' => ['nullable', 'date'],
             'endereco_entrega' => ['nullable', 'string', 'max:255'],
-            'status' => ['nullable', Rule::in(['pendente', 'atendida'])],
         ]);
     }
 

@@ -46,15 +46,6 @@
                 <label for="descricao">Descricao</label>
                 <textarea id="descricao" name="descricao" required>{{ old('descricao', $necessidade->descricao) }}</textarea>
             </div>
-            @if($necessidade->exists)
-                <div class="field">
-                    <label for="status">Status</label>
-                    <select id="status" name="status">
-                        <option value="pendente" @selected(old('status', $necessidade->status) === 'pendente')>Pendente</option>
-                        <option value="atendida" @selected(old('status', $necessidade->status) === 'atendida')>Atendida</option>
-                    </select>
-                </div>
-            @endif
             <div class="actions">
                 <button class="btn" type="submit">Salvar</button>
                 <a class="btn secondary" href="{{ route('dashboard') }}">Cancelar</a>

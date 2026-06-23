@@ -128,7 +128,7 @@ class DatabaseSeeder extends Seeder
             'titulo' => 'Cestas basicas para 25 familias',
             'descricao' => 'Precisamos reforcar o estoque de alimentos nao pereciveis para distribuicao quinzenal.',
             'quantidade_necessaria' => 250,
-            'quantidade_recebida' => 60,
+            'quantidade_recebida' => 85,
             'prazo' => now()->addDays(18)->toDateString(),
             'endereco_entrega' => 'Rua Central, 120, Rio do Sul',
         ]);
@@ -139,7 +139,7 @@ class DatabaseSeeder extends Seeder
             'titulo' => 'Kits de higiene para acolhimento',
             'descricao' => 'Itens prioritarios: sabonete, creme dental, escova de dentes, absorventes e shampoo.',
             'quantidade_necessaria' => 80,
-            'quantidade_recebida' => 15,
+            'quantidade_recebida' => 0,
             'prazo' => now()->addDays(12)->toDateString(),
             'endereco_entrega' => 'Rua Central, 120, Rio do Sul',
         ]);
@@ -150,7 +150,7 @@ class DatabaseSeeder extends Seeder
             'titulo' => 'Voluntarios para oficina de informatica',
             'descricao' => 'Buscamos apoio para acompanhar jovens durante oficinas introdutorias de informatica.',
             'quantidade_necessaria' => 24,
-            'quantidade_recebida' => 0,
+            'quantidade_recebida' => 4,
             'prazo' => now()->addMonth()->toDateString(),
             'endereco_entrega' => 'Centro Comunitario, Ituporanga',
         ]);

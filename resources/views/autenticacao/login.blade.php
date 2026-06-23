@@ -24,6 +24,7 @@
                 <div class="actions">
                     <button class="btn" type="submit">Entrar</button>
                     <a class="btn secondary" href="{{ route('cadastro') }}">Criar cadastro</a>
+                    <a class="btn secondary" href="{{ route('home') }}">Voltar</a>
                 </div>
             </form>
         </section>

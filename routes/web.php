@@ -11,9 +11,9 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('home', [
         'categorias' => Categoria::orderBy('nome')->get(),
-        'necessidadesRecentes' => Necessidade::with(['ong', 'categoria'])->where('status', 'pendente')->latest()->take(6)->get(),
-        'totalPendentes' => Necessidade::where('status', 'pendente')->count(),
-        'totalAtendidas' => Necessidade::where('status', 'atendida')->count(),
+        'necessidadesRecentes' => Necessidade::with(['ong', 'categoria'])->pendentes()->latest()->take(6)->get(),
+        'totalPendentes' => Necessidade::pendentes()->count(),
+        'totalAtendidas' => Necessidade::atendidas()->count(),
     ]);
 })->name('home');
 

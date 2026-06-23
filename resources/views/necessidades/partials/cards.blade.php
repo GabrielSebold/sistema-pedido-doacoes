@@ -4,7 +4,7 @@
             <article class="card">
                 <div class="actions">
                     <span class="badge">{{ $necessidade->categoria->nome }}</span>
-                    <span class="badge {{ $necessidade->status === 'atendida' ? '' : 'warn' }}">{{ $necessidade->status === 'atendida' ? 'Atendida' : 'Pendente' }}</span>
+                    <span class="badge {{ $necessidade->estaAtendida() ? '' : 'warn' }}">{{ $necessidade->estaAtendida() ? 'Atendida' : 'Aberta' }}</span>
                 </div>
                 <div>
                     <h3>{{ $necessidade->titulo }}</h3>

@@ -72,7 +72,7 @@
             border-radius: 8px;
         }
         .panel { padding: 20px; }
-        .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
         .stat { background: var(--soft); border-radius: 8px; padding: 16px; }
         .stat strong { display: block; font-size: 1.8rem; color: var(--primary-strong); }
         .section-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 30px 0 14px; }
@@ -110,10 +110,12 @@
         .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
         .empty { padding: 26px; background: white; border: 1px dashed #c7d0c8; border-radius: 8px; color: var(--muted); }
         .filters { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: end; margin-bottom: 18px; }
+        .filter-actions { display: flex; gap: 8px; align-items: center; }
         .auth-shell { min-height: calc(100vh - 69px); display: grid; place-items: center; padding: 28px 0; }
         .auth-card { width: min(520px, 100%); }
         @media (max-width: 820px) {
             .hero, .grid, .stats, .two, .filters { grid-template-columns: 1fr; }
+            .filter-actions { align-items: stretch; flex-direction: column; }
             .nav { align-items: flex-start; flex-direction: column; padding: 14px 0; }
             .section-head { align-items: flex-start; flex-direction: column; }
             table { display: block; overflow-x: auto; white-space: nowrap; }

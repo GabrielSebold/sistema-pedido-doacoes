@@ -29,8 +29,10 @@ class PainelController extends Controller
                 'necessidades' => $necessidades,
                 'doacoes' => $doacoes,
                 'bloqueios' => Bloqueio::with('doador')->where('ong_id', $usuario->id)->latest()->get(),
-                'totalPendentes' => $necessidades->where('status', 'pendente')->count(),
-                'totalAtendidas' => $necessidades->where('status', 'atendida')->count(),
+                'totalDemandasAbertas' => $necessidades->filter(fn ($necessidade) => ! $necessidade->estaAtendida())->count(),
+                'totalDemandasAtendidas' => $necessidades->filter(fn ($necessidade) => $necessidade->estaAtendida())->count(),
+                'totalDoacoesPendentes' => $doacoes->where('status', 'prometida')->count(),
+                'totalDoacoesRecebidas' => $doacoes->where('status', 'recebida')->count(),
                 'totalRecebido' => $necessidades->sum('quantidade_recebida'),
             ]);
         }
@@ -41,7 +43,7 @@ class PainelController extends Controller
             ->get();
 
         $necessidadesDisponiveis = Necessidade::with(['ong', 'categoria'])
-            ->where('status', 'pendente')
+            ->pendentes()
             ->latest()
             ->take(6)
             ->get();
